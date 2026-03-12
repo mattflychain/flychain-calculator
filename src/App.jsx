@@ -1,6 +1,11 @@
 import { useState, useEffect } from "react";
 
 const INCOME_TIERS = [
+  { min: 50000000, multiplier: 12.0 },
+  { min: 10000000, multiplier: 8.0 },
+  { min: 5000000, multiplier: 5.5 },
+  { min: 2000000, multiplier: 3.5 },
+  { min: 1000000, multiplier: 2.5 },
   { min: 500000, multiplier: 1.6 },
   { min: 350000, multiplier: 1.3 },
   { min: 200000, multiplier: 1.0 },
@@ -79,6 +84,7 @@ const BOOKING_URL =
   "https://calendly.com/d/cv8g-623-fnn/flychain-taxes-intro-call?utm_source=flychain&utm_medium=calculator&utm_campaign=tax_season_2026";
 
 function getMultiplier(income) {
+  if (income <= 0) return 0;
   for (const tier of INCOME_TIERS) {
     if (income >= tier.min) return tier.multiplier;
   }
@@ -86,6 +92,10 @@ function getMultiplier(income) {
 }
 
 function getIncomeMessage(income) {
+  if (income >= 5000000)
+    return "At this practice size, proactive tax strategy is one of the highest-leverage financial decisions you can make.";
+  if (income >= 1000000)
+    return "At your income level, the savings potential is substantial. Practices in this range routinely save well into six figures with the right strategy.";
   if (income >= 500000)
     return "At your income level, the savings potential is significant — often well above $15,000 per year.";
   if (income >= 250000)
@@ -400,6 +410,7 @@ export default function FlychainTaxCalculator() {
               <p className="text-emerald-100 text-sm mb-2">
                 Healthcare practice owners who work with our team typically save
                 $5,000–$15,000 or more per year through proactive tax planning.
+                For larger practices, savings often scale well beyond that.
               </p>
               <p className="text-emerald-200 text-sm italic">
                 {getIncomeMessage(income)}
@@ -440,24 +451,24 @@ export default function FlychainTaxCalculator() {
               <div className="space-y-3">
                 <div className="flex gap-4">
                   <span className="text-indigo-700 font-bold text-sm whitespace-nowrap">
-                    March 1, 2026
+                    March 15, 2026
                   </span>
                   <span className="text-slate-600 text-sm">
-                    Priority deadline: 2025 business entity tax prep
+                    S-Corp and partnership tax filing deadline
                   </span>
                 </div>
                 <div className="flex gap-4">
                   <span className="text-indigo-700 font-bold text-sm whitespace-nowrap">
-                    March 15, 2026
+                    April 15, 2026
                   </span>
                   <span className="text-slate-600 text-sm">
-                    Priority deadline: 2025 personal tax prep
+                    Personal tax filing deadline
                   </span>
                 </div>
               </div>
               <p className="text-slate-400 text-xs italic mt-3">
-                Miss these dates? We'll still work with you — or file an
-                extension so you're covered.
+                Miss these dates? We'll file an extension so you're
+                covered.
               </p>
             </div>
           </>
